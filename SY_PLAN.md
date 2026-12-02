@@ -29,9 +29,10 @@
   - `src/css/styles.css`: `@import './sy-theme.css';` 한 줄 추가 (원본 수정은 이것뿐)
   - `src/css/sy-theme.css`, `src/css/sy-fonts.css`: 색·서체·모서리·버튼·인풋·홈 카드 등 덮어쓰기
   - `scripts/sy-recolor.mjs`: 빌드 결과물(`dist/`)의 CSS와 화면 테마용 JS에 박힌 원본 색을 SY 색으로 치환하고, 내장 PDF 뷰어를 다크로 고정
-  - `vercel.json` buildCommand: `npm run build && node scripts/sy-recolor.mjs`
+  - `vercel.json` buildCommand: `npm run build && node scripts/sy-recolor.mjs && node scripts/sy-locale-back.mjs`
   - `public/fonts/`: Manrope, Instrument Serif, IBM Plex Mono, Noto Serif KR (모두 OFL)
-  - 로컬에서 실제 모습을 보려면 `npm run build && node scripts/sy-recolor.mjs` 후 `npm run preview`
+  - `public/sy/locale-back.js` + `scripts/sy-locale-back.mjs`: 원본 버그 수정. "도구 목록으로 돌아가기" 버튼이 언어와 상관없이 `/`(영어)로 보내던 것을, `/ko/...` 페이지에서는 `/ko`로 보내게 한다. 빌드 후 버튼이 있는 페이지에만 스크립트를 붙인다
+  - 로컬에서 실제 모습을 보려면 `npm run build && node scripts/sy-recolor.mjs && node scripts/sy-locale-back.mjs` 후 `npm run preview`
 - SY 전용 문서는 루트의 `SY_PLAN.md`(이 파일)에만 둔다. 원본에 있는 README, CLAUDE.md, AGENTS.md 등은 덮어쓰지 않는다.
 - 비밀값은 필요하지 않다. 혹시 필요해지면 `read -s` 방식으로 입력받고, 채팅에 붙여 넣지 말라고 안내한다.
 
@@ -166,7 +167,7 @@ curl -sI https://pdf.sooyeol2g.com | grep -iE 'cross-origin|content-security'
 ```bash
 git fetch upstream
 git merge upstream/main -m "chore: sync upstream"
-npm ci && SIMPLE_MODE=true npm run build && node scripts/sy-recolor.mjs   # 로컬 확인
+npm ci && SIMPLE_MODE=true npm run build && node scripts/sy-recolor.mjs && node scripts/sy-locale-back.mjs   # 로컬 확인
 git push origin main
 ```
 
