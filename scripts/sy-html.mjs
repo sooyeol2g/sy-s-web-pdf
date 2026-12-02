@@ -48,6 +48,16 @@ const originOf = (url) => {
 };
 
 function fixHead(head) {
+  // 새 미리보기 이미지는 이 사이트 주소(SITE_URL, 없으면 canonical) 기준으로
+  // 만든다. 원래 이미지 주소나 canonical 이 www.bentopdf.com 인 페이지(블로그 등)도
+  // 있어서 그 주소를 따라가면 안 된다
+  const canonical =
+    head.match(
+      /<link\b[^>]*rel\s*=\s*"canonical"[^>]*href\s*=\s*"([^"]*)"/i
+    )?.[1] || '';
+  const siteOrigin =
+    originOf(process.env.SITE_URL || '') || originOf(canonical);
+
   // <title>
   head = head.replace(
     /<title>([^<]*)<\/title>/i,
@@ -71,10 +81,8 @@ function fixHead(head) {
       case 'author':
         return setContent(tag, 'SY');
       case 'og:image':
-      case 'twitter:image': {
-        const cur = tag.match(/\bcontent\s*=\s*"([^"]*)"/i)?.[1] || '';
-        return setContent(tag, originOf(cur) + OG_IMAGE);
-      }
+      case 'twitter:image':
+        return setContent(tag, siteOrigin + OG_IMAGE);
       case 'twitter:site':
       case 'twitter:creator':
         return '';
@@ -94,11 +102,7 @@ function fixHead(head) {
       head.match(
         /<meta\b[^>]*name\s*=\s*"description"[^>]*content\s*=\s*"([^"]*)"/i
       )?.[1] || '';
-    const canonical =
-      head.match(
-        /<link\b[^>]*rel\s*=\s*"canonical"[^>]*href\s*=\s*"([^"]*)"/i
-      )?.[1] || '';
-    const origin = originOf(canonical);
+    const origin = siteOrigin;
     const ogTitle = title.includes(BRAND)
       ? title
       : title
