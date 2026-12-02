@@ -461,6 +461,34 @@ html .category-header:hover .category-chevron {
   color: var(--sy-text-secondary);
 }
 
+/* 즐겨찾기 별: 선택 상태라 accent, 길게 누르면 뜨는 메뉴는 pill */
+html .tool-fav-btn {
+  color: var(--sy-text-tertiary);
+}
+html .tool-fav-btn:hover {
+  color: var(--sy-text-primary);
+}
+html .tool-fav-btn.is-favorite {
+  color: var(--sy-accent);
+}
+html .tool-fav-menu-btn {
+  border-radius: var(--sy-radius-pill);
+  border-color: var(--sy-border-strong);
+  background: var(--sy-surface-2);
+  color: var(--sy-text-primary);
+}
+html .tool-fav-menu-btn svg {
+  fill: var(--sy-accent);
+}
+html .tool-fav-hint {
+  border-radius: var(--sy-radius-lg);
+  border-color: var(--sy-border);
+  background: var(--sy-surface);
+}
+html .tool-fav-hint-label {
+  color: var(--sy-accent);
+}
+
 /* 로딩 스피너: accent */
 html .solid-spinner {
   border-color: var(--sy-surface-2);
