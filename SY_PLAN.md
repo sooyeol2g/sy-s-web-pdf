@@ -25,7 +25,13 @@
 ### 기본 원칙
 
 - **원본 소스 코드는 고치지 않는다.** 사용자화는 환경 변수, `public/` 자산, `vercel.json` 같은 설정으로만 한다. 이렇게 해야 원본 업데이트를 충돌 없이 받을 수 있다.
-- **예외 (디자인):** SY 디자인 시스템을 입히려고 `src/css/styles.css`에 `@import './sy-theme.css';` 한 줄만 추가했다. 색·폰트·모서리 값은 전부 새 파일 `src/css/sy-theme.css`에 있고, Manrope 폰트는 `public/fonts/manrope/`에 있다.
+- **예외 (디자인):** SY Lee Design System 을 입히려고 아래만 추가·수정했다. 나머지 원본 파일은 그대로다.
+  - `src/css/styles.css`: `@import './sy-theme.css';` 한 줄 추가 (원본 수정은 이것뿐)
+  - `src/css/sy-theme.css`, `src/css/sy-fonts.css`: 색·서체·모서리·버튼·인풋·홈 카드 등 덮어쓰기
+  - `scripts/sy-recolor.mjs`: 빌드 결과물(`dist/`)의 CSS와 화면 테마용 JS에 박힌 원본 색을 SY 색으로 치환하고, 내장 PDF 뷰어를 다크로 고정
+  - `vercel.json` buildCommand: `npm run build && node scripts/sy-recolor.mjs`
+  - `public/fonts/`: Manrope, Instrument Serif, IBM Plex Mono, Noto Serif KR (모두 OFL)
+  - 로컬에서 실제 모습을 보려면 `npm run build && node scripts/sy-recolor.mjs` 후 `npm run preview`
 - SY 전용 문서는 루트의 `SY_PLAN.md`(이 파일)에만 둔다. 원본에 있는 README, CLAUDE.md, AGENTS.md 등은 덮어쓰지 않는다.
 - 비밀값은 필요하지 않다. 혹시 필요해지면 `read -s` 방식으로 입력받고, 채팅에 붙여 넣지 말라고 안내한다.
 
@@ -160,7 +166,7 @@ curl -sI https://pdf.sooyeol2g.com | grep -iE 'cross-origin|content-security'
 ```bash
 git fetch upstream
 git merge upstream/main -m "chore: sync upstream"
-npm ci && SIMPLE_MODE=true npm run build   # 로컬 확인
+npm ci && SIMPLE_MODE=true npm run build && node scripts/sy-recolor.mjs   # 로컬 확인
 git push origin main
 ```
 
