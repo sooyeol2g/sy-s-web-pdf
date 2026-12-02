@@ -1,0 +1,238 @@
+/*
+ * SY theme — SY Lee Design System 값을 BentoPDF 화면에 입히는 덮어쓰기 파일.
+ * 원본 CSS는 건드리지 않고, styles.css의 import 한 줄로만 불러온다.
+ *
+ * 규칙(디자인 시스템 README 요약)
+ * - 다크 고정, 무채색 base + teal accent(#5dcaa5) 하나
+ * - 기본 solid 버튼은 accent가 아니라 text-primary(거의 흰색) 배경
+ * - accent는 활성/선택 상태, 로딩·진행, 링크에만
+ * - 컨트롤은 pill, 카드·패널은 큰 반경, 그림자 없이 테두리 밝기로 깊이
+ *
+ * 우선순위: Tailwind 테마 변수는 @layer 안에 있어서 여기 :root(레이어 밖)가 이긴다.
+ * 원본의 레이어 밖 규칙(.tool-card 등)은 html 접두로 명시도를 올려서 덮는다.
+ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/manrope/manrope-latin-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/manrope/manrope-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* SY 토큰 */
+  --sy-bg: #0a0a0d;
+  --sy-surface: #131318;
+  --sy-surface-2: #1a1a20;
+  --sy-border: rgba(255, 255, 255, 0.08);
+  --sy-border-strong: rgba(255, 255, 255, 0.2);
+  --sy-text-primary: #f3f2f6;
+  --sy-text-secondary: #9c9aa6;
+  --sy-text-tertiary: #58575f;
+  --sy-accent: #5dcaa5;
+  --sy-accent-hover: #1d9e75;
+  --sy-accent-tint: #9fe1cb;
+  --sy-radius-lg: 28px;
+  --sy-radius-md: 18px;
+  --sy-radius-pill: 999px;
+  --sy-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sy-font-body:
+    'Manrope', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Segoe UI', 'Malgun Gothic', sans-serif;
+
+  /* Tailwind 테마 변수 → SY 토큰 */
+  --font-sans: var(--sy-font-body);
+
+  --color-gray-950: #050507;
+  --color-gray-900: var(--sy-bg);
+  --color-gray-850: #101014;
+  --color-gray-800: var(--sy-surface);
+  --color-gray-700: var(--sy-surface-2);
+  --color-gray-600: #2a2a31;
+  --color-gray-500: #6e6d76;
+  --color-gray-400: var(--sy-text-secondary);
+  --color-gray-300: #c4c3cb;
+  --color-gray-200: #dddce2;
+  --color-gray-100: var(--sy-text-primary);
+
+  /* indigo 계열: 500·300·400은 accent(포커스·체크·링크), 600·700은 solid 버튼 */
+  --color-indigo-300: var(--sy-accent-tint);
+  --color-indigo-400: var(--sy-accent);
+  --color-indigo-500: var(--sy-accent);
+  --color-indigo-600: var(--sy-text-primary);
+  --color-indigo-700: #ffffff;
+  --color-indigo-800: var(--sy-surface-2);
+  --color-indigo-900: var(--sy-surface-2);
+
+  --radius-md: 10px;
+  --radius-lg: var(--sy-radius-md);
+  --radius-xl: var(--sy-radius-lg);
+  --radius-2xl: var(--sy-radius-lg);
+}
+
+html body {
+  font-family: var(--sy-font-body);
+  background-color: var(--sy-bg);
+  color: var(--sy-text-secondary);
+}
+
+/* 홈(landing.css)은 --lp-* 변수로 색을 정한다 → SY 토큰으로 */
+html body.lp {
+  --lp-bg: var(--sy-bg);
+  --lp-bg-2: var(--sy-surface);
+  --lp-bg-3: var(--sy-surface-2);
+  --lp-well: var(--sy-bg);
+  --lp-line: var(--sy-border);
+  --lp-line-2: var(--sy-border-strong);
+  --lp-text: var(--sy-text-primary);
+  --lp-text-2: var(--sy-text-secondary);
+  --lp-dim: #6e6d76;
+  --lp-accent: var(--sy-accent);
+  --lp-accent-hover: var(--sy-accent-hover);
+  --lp-accent-2: var(--sy-accent);
+  --lp-accent-3: var(--sy-accent-tint);
+  --lp-white: var(--sy-text-primary);
+  --lp-display: var(--sy-font-body);
+  background-color: var(--sy-bg);
+}
+html body.lp ::selection {
+  background: rgba(93, 202, 165, 0.35);
+}
+/* 도구 아이콘: 카테고리별 색 대신 무채색, hover 때만 밝게 */
+html .lp #tool-grid,
+html .lp #tool-grid > [class] {
+  --tile-fg: var(--sy-text-secondary);
+}
+html .lp #tool-grid .tool-card:hover > svg,
+html .lp #tool-grid .tool-card:hover > i.ph {
+  color: var(--sy-text-primary);
+}
+
+/* 테두리: 원본 gray-700/600 테두리를 흰색 8%/20%로 */
+html .border-gray-700 {
+  border-color: var(--sy-border);
+}
+html .border-gray-600,
+html .hover\:border-gray-600:hover {
+  border-color: var(--sy-border-strong);
+}
+
+/* solid 버튼(흰 배경) 위 글자는 bg 색으로 */
+html .bg-indigo-600,
+html .bg-indigo-700,
+html .hover\:bg-indigo-700:hover,
+html .bg-indigo-600 *,
+html .hover\:bg-indigo-700:hover * {
+  color: var(--sy-bg);
+}
+
+/* 주 버튼(처리하기 등) */
+html .btn-gradient {
+  background-image: none;
+  background-color: var(--sy-text-primary);
+  color: var(--sy-bg);
+  border-radius: var(--sy-radius-pill);
+  font-weight: 700;
+  transition:
+    background-color 0.3s var(--sy-ease),
+    transform 0.3s var(--sy-ease);
+}
+html .btn-gradient:hover {
+  background-color: #ffffff;
+  box-shadow: none;
+}
+html .btn-gradient:focus-visible,
+html .btn-gradient:focus {
+  box-shadow:
+    0 0 0 2px var(--sy-bg),
+    0 0 0 4px var(--sy-accent);
+}
+
+/* 도구 카드 */
+html .tool-card {
+  background-color: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-lg);
+  transition:
+    transform 0.3s var(--sy-ease),
+    border-color 0.3s var(--sy-ease);
+}
+html .tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+  border-color: var(--sy-border-strong);
+}
+
+html .category-header {
+  color: var(--sy-text-primary);
+}
+html .category-header:hover,
+html .category-header:hover .category-chevron {
+  color: var(--sy-text-secondary);
+}
+
+/* 링크는 accent */
+html a.text-indigo-400:hover,
+html a.text-indigo-300:hover {
+  color: var(--sy-accent-hover);
+}
+
+/* 입력칸: pill 모양 + accent 포커스 */
+html input[type='text'],
+html input[type='number'],
+html input[type='password'],
+html select {
+  border-radius: var(--sy-radius-pill);
+}
+html input:focus,
+html select:focus,
+html textarea:focus {
+  outline: none;
+  border-color: var(--sy-border-strong);
+}
+
+/* 체크박스·라디오·range 선택색 */
+html input[type='checkbox'],
+html input[type='radio'],
+html input[type='range'] {
+  accent-color: var(--sy-accent);
+}
+
+/* 그림자 없이 테두리로 깊이 */
+html .shadow-lg,
+html .shadow-xl,
+html .shadow-2xl,
+html .shadow-md {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .tool-card,
+  html .btn-gradient {
+    transition: none;
+  }
+  html .tool-card:hover {
+    transform: none;
+  }
+}
