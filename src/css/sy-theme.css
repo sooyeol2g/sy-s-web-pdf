@@ -276,7 +276,13 @@ html .bg-indigo-700,
 html .hover\:bg-indigo-700:hover,
 html .hover\:bg-indigo-700:hover *,
 html .bg-blue-600,
-html .bg-blue-600 * {
+html .bg-blue-600 *,
+html .hover\:bg-indigo-600:hover,
+html .hover\:bg-indigo-600:hover *,
+html .hover\:bg-indigo-500:hover,
+html .hover\:bg-indigo-500:hover *,
+html .hover\:bg-blue-600:hover,
+html .hover\:bg-blue-600:hover * {
   color: var(--sy-bg);
 }
 html .btn-gradient:disabled,
@@ -367,13 +373,16 @@ html select:hover,
 html textarea:hover {
   border-color: var(--sy-border-strong);
 }
-html input:focus,
+/* 포커스: 테두리를 accent 로 바꿔 키보드 사용자도 현재 칸을 알 수 있게 */
+html
+  input:focus:not([type='checkbox']):not([type='radio']):not(
+    [type='range']
+  ):not([type='color']):not([type='file']),
 html select:focus,
 html textarea:focus {
   outline: none;
-  border-color: var(--sy-border-strong);
-  --tw-ring-color: transparent;
-  box-shadow: none;
+  border-color: var(--sy-accent);
+  --tw-ring-color: rgba(93, 202, 165, 0.3);
 }
 
 html input[type='checkbox'],
