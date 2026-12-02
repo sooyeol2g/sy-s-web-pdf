@@ -7,22 +7,31 @@
 
 ## 0. 개요
 
-| 항목 | 내용 |
-|---|---|
-| 목표 | iLovePDF 같은 PDF 도구를 직접 개발하지 않고 오픈소스 **BentoPDF**를 가져와 배포 |
-| 원본 | https://github.com/alam00000/bentopdf (Vite + TypeScript, 정적 사이트) |
-| 도메인 | `pdf.sooyeol2g.com` |
-| 호스팅 | Vercel (Framework Preset: **Vite**) |
-| DNS | Cloudflare, **회색 구름(DNS only)** |
+| 항목      | 내용                                                                              |
+| --------- | --------------------------------------------------------------------------------- |
+| 목표      | iLovePDF 같은 PDF 도구를 직접 개발하지 않고 오픈소스 **BentoPDF**를 가져와 배포   |
+| 원본      | https://github.com/alam00000/bentopdf (Vite + TypeScript, 정적 사이트)            |
+| 도메인    | `pdf.sooyeol2g.com`                                                               |
+| 호스팅    | Vercel (Framework Preset: **Vite**)                                               |
+| DNS       | Cloudflare, **회색 구름(DNS only)**                                               |
 | 처리 방식 | 100% 브라우저 처리. 파일이 서버로 올라가지 않으므로 Supabase나 백엔드는 쓰지 않음 |
 
 ### 1차로 꼭 동작해야 하는 기능
+
 - 합치기, 나누기, 페이지 정리(삭제, 순서 변경, 회전)
 - 압축, 워터마크, 페이지 번호
 - 보안: 비밀번호 걸기, 비밀번호 풀기
 
 ### 기본 원칙
+
 - **원본 소스 코드는 고치지 않는다.** 사용자화는 환경 변수, `public/` 자산, `vercel.json` 같은 설정으로만 한다. 이렇게 해야 원본 업데이트를 충돌 없이 받을 수 있다.
+- **예외 (디자인):** SY Lee Design System 을 입히려고 아래만 추가·수정했다. 나머지 원본 파일은 그대로다.
+  - `src/css/styles.css`: `@import './sy-theme.css';` 한 줄 추가 (원본 수정은 이것뿐)
+  - `src/css/sy-theme.css`, `src/css/sy-fonts.css`: 색·서체·모서리·버튼·인풋·홈 카드 등 덮어쓰기
+  - `scripts/sy-recolor.mjs`: 빌드 결과물(`dist/`)의 CSS와 화면 테마용 JS에 박힌 원본 색을 SY 색으로 치환하고, 내장 PDF 뷰어를 다크로 고정
+  - `vercel.json` buildCommand: `npm run build && node scripts/sy-recolor.mjs`
+  - `public/fonts/`: Manrope, Instrument Serif, IBM Plex Mono, Noto Serif KR (모두 OFL)
+  - 로컬에서 실제 모습을 보려면 `npm run build && node scripts/sy-recolor.mjs` 후 `npm run preview`
 - SY 전용 문서는 루트의 `SY_PLAN.md`(이 파일)에만 둔다. 원본에 있는 README, CLAUDE.md, AGENTS.md 등은 덮어쓰지 않는다.
 - 비밀값은 필요하지 않다. 혹시 필요해지면 `read -s` 방식으로 입력받고, 채팅에 붙여 넣지 말라고 안내한다.
 
@@ -105,6 +114,7 @@ vercel git connect
 - Framework Preset이 Vite로 잡혔는지 확인한다. 대시보드나 `vercel project inspect sy-s-web-pdf`에서 볼 수 있다.
 
 ### 선택 사항: [확인 필요]
+
 - 브랜딩: `VITE_BRAND_NAME`(예: `SY PDF`), `VITE_BRAND_LOGO`, `VITE_FOOTER_TEXT`
 - 홈 화면/PWA 아이콘: SY 아이콘 스타일로 교체 (어두운 단색 배경 `#0a0a0d` 가운데에 플랫 이모지 그래픽 하나, 예: 📄). `public/` 안의 아이콘 파일만 교체하고 파일 이름은 그대로 둔다.
 - 하고 싶은지 SY에게 물어본 뒤 진행한다. 1차 배포에는 필요 없다.
@@ -127,13 +137,16 @@ vercel domains add pdf.sooyeol2g.com sy-s-web-pdf
 ## Phase 6: 검증 체크리스트
 
 ### 헤더
+
 ```bash
 curl -sI https://pdf.sooyeol2g.com | grep -iE 'cross-origin|content-security'
 ```
+
 - `vercel.json`에 정의된 COOP/COEP/CSP 헤더가 실제 응답에 나오는지 확인한다.
 - 일부 WASM 기능은 cross-origin isolation이 필요하다.
 
 ### 기능 (실제 PDF로 하나씩 테스트)
+
 - [ ] 합치기 (2개 이상 PDF)
 - [ ] 나누기
 - [ ] 페이지 삭제, 순서 변경, 회전
@@ -153,16 +166,19 @@ curl -sI https://pdf.sooyeol2g.com | grep -iE 'cross-origin|content-security'
 ```bash
 git fetch upstream
 git merge upstream/main -m "chore: sync upstream"
-npm ci && SIMPLE_MODE=true npm run build   # 로컬 확인
+npm ci && SIMPLE_MODE=true npm run build && node scripts/sy-recolor.mjs   # 로컬 확인
 git push origin main
 ```
 
 - 원본 소스를 고치지 않았으므로 보통 충돌이 나지 않는다.
 - 충돌이 나면 원본 쪽을 우선하고, SY 설정 파일만 다시 적용한다.
+- `src/css/styles.css`가 충돌하면 원본 버전을 받은 뒤 `@import 'tailwindcss';` 바로 아래에 `@import './sy-theme.css';` 한 줄을 다시 넣는다.
+- 원본이 CSS 색 구조(Tailwind gray/indigo 변수, `landing.css`의 `--lp-*` 변수)를 바꾸면 `sy-theme.css`가 일부 안 먹을 수 있다. 업데이트 후 홈과 도구 페이지를 눈으로 확인한다.
 
 ---
 
 ## 나중에 고려할 것 (1차 범위 밖)
+
 - 다른 SY 사이트(archive 등)에 있는 PDF를 버튼 하나로 이 사이트에서 바로 열기 (hwpx 사이트와 같은 방식)
 - WASM 파일을 jsDelivr 대신 같은 도메인에서 직접 호스팅하기. 원본 README의 self-hosting 섹션과 `VITE_WASM_*_URL`, 같은 출처(same-origin) 요구사항을 참고한다.
 - Word/PPT 변환 (LibreOffice WASM, 용량이 큼)

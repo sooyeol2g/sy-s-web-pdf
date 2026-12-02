@@ -1,0 +1,684 @@
+/*
+ * SY theme — SY Lee Design System 을 BentoPDF 화면 전체에 입힌다.
+ * 원본 CSS 는 건드리지 않고 styles.css 의 import 한 줄로만 불러온다.
+ * (빌드 결과물에 박힌 원본 색은 scripts/sy-recolor.mjs 가 따로 바꾼다)
+ *
+ * 디자인 시스템 요약
+ * - 다크 고정, 무채색 base + teal accent(#5dcaa5) 하나
+ * - 기본 solid 버튼은 accent 가 아니라 text-primary(거의 흰색) 배경
+ * - accent 는 활성/선택 상태, 로딩·진행, 링크에만
+ * - 컨트롤(버튼·인풋·셀렉트·배지)은 pill, 카드·패널은 28px
+ * - 그림자 없음, 깊이는 테두리 밝기(8% → 20%)로
+ * - 서체: 제목 Instrument Serif(화면당 1곳), 본문 Manrope, 라벨·데이터 IBM Plex Mono
+ *
+ * 우선순위: Tailwind 테마 변수는 @layer 안이라 여기 :root(레이어 밖)가 이긴다.
+ * 원본의 레이어 밖 규칙은 html 접두로 명시도를 올려 덮는다.
+ */
+
+@import './sy-fonts.css';
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/manrope/manrope-latin-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/manrope/manrope-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* ───────────────────────── 토큰 ───────────────────────── */
+
+:root {
+  color-scheme: dark;
+
+  --sy-bg: #0a0a0d;
+  --sy-surface: #131318;
+  --sy-surface-2: #1a1a20;
+  --sy-border: rgba(255, 255, 255, 0.08);
+  --sy-border-strong: rgba(255, 255, 255, 0.2);
+  --sy-text-primary: #f3f2f6;
+  --sy-text-secondary: #9c9aa6;
+  --sy-text-tertiary: #58575f;
+  --sy-accent: #5dcaa5;
+  --sy-accent-hover: #1d9e75;
+  --sy-accent-tint: #9fe1cb;
+  --sy-backdrop: rgba(10, 10, 13, 0.6);
+  --sy-radius-sm: 10px;
+  --sy-radius-md: 18px;
+  --sy-radius-lg: 28px;
+  --sy-radius-pill: 999px;
+  --sy-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sy-font-display: 'Instrument Serif', 'Noto Serif KR', Georgia, serif;
+  --sy-font-body:
+    'Manrope', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Segoe UI', 'Malgun Gothic', sans-serif;
+  --sy-font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Tailwind 테마 변수 → SY 토큰 */
+  --font-sans: var(--sy-font-body);
+  --font-mono: var(--sy-font-mono);
+
+  --color-gray-950: #050507;
+  --color-gray-900: var(--sy-bg);
+  --color-gray-850: #101014;
+  --color-gray-800: var(--sy-surface);
+  --color-gray-750: #16161b;
+  --color-gray-700: var(--sy-surface-2);
+  --color-gray-600: #2a2a31;
+  --color-gray-500: #6e6d76;
+  --color-gray-400: var(--sy-text-secondary);
+  --color-gray-300: #c4c3cb;
+  --color-gray-200: #dddce2;
+  --color-gray-100: var(--sy-text-primary);
+  --color-gray-50: var(--sy-text-primary);
+
+  --color-slate-400: var(--sy-text-secondary);
+  --color-slate-500: #6e6d76;
+  --color-slate-700: var(--sy-surface-2);
+  --color-slate-800: var(--sy-surface);
+
+  /* indigo·blue·violet·purple: 100~500 은 accent(포커스·체크·링크·진행),
+     600·700 은 solid 버튼(흰 배경), 800·900 은 선택된 면 */
+  --color-indigo-50: #e7f7f1;
+  --color-indigo-100: #d3f1e6;
+  --color-indigo-200: var(--sy-accent-tint);
+  --color-indigo-300: var(--sy-accent-tint);
+  --color-indigo-400: var(--sy-accent);
+  --color-indigo-500: var(--sy-accent);
+  --color-indigo-600: var(--sy-text-primary);
+  --color-indigo-700: #ffffff;
+  --color-indigo-800: #16302a;
+  --color-indigo-900: #16302a;
+  --color-indigo-950: #0f211c;
+
+  --color-blue-300: var(--sy-accent-tint);
+  --color-blue-400: var(--sy-accent);
+  --color-blue-500: var(--sy-accent);
+  --color-blue-600: var(--sy-text-primary);
+  --color-blue-700: #ffffff;
+  --color-blue-800: #16302a;
+  --color-blue-900: #16302a;
+
+  --color-violet-400: var(--sy-accent);
+  --color-violet-500: var(--sy-accent);
+  --color-violet-600: var(--sy-text-primary);
+  --color-purple-400: var(--sy-accent);
+  --color-purple-500: var(--sy-accent);
+  --color-purple-600: var(--sy-text-primary);
+
+  --radius-sm: 6px;
+  --radius: var(--sy-radius-sm);
+  --radius-md: var(--sy-radius-sm);
+  --radius-lg: var(--sy-radius-md);
+  --radius-xl: var(--sy-radius-lg);
+  --radius-2xl: var(--sy-radius-lg);
+  --radius-3xl: var(--sy-radius-lg);
+
+  --default-transition-timing-function: var(--sy-ease);
+}
+
+/* ───────────────────────── 기본 ───────────────────────── */
+
+html body {
+  font-family: var(--sy-font-body);
+  background-color: var(--sy-bg);
+  color: var(--sy-text-secondary);
+  -webkit-font-smoothing: antialiased;
+}
+
+html ::selection {
+  background: rgba(93, 202, 165, 0.35);
+  color: var(--sy-text-primary);
+}
+
+html :focus-visible {
+  outline: 2px solid var(--sy-accent);
+  outline-offset: 2px;
+}
+
+html * {
+  scrollbar-color: #2a2a31 transparent;
+}
+
+/* 그림자 없음 — 링(포커스) 은 남기고 그림자만 지운다 */
+html [class*='shadow'],
+html .tool-card,
+html .btn-gradient {
+  --tw-shadow: 0 0 #0000;
+  --tw-drop-shadow: ;
+}
+
+/* 링크 = accent */
+html a:not([class*='bg-']):not(.tool-card):not([href='/']):hover {
+  color: var(--sy-accent-hover);
+}
+
+/* ───────────────────────── 서체 ───────────────────────── */
+
+/* 화면 제목: Instrument Serif 30px, 화면당 1곳 */
+html h1 {
+  font-family: var(--sy-font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.005em;
+  color: var(--sy-text-primary);
+}
+
+html h2,
+html h3,
+html h4 {
+  font-family: var(--sy-font-body);
+  color: var(--sy-text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* 데이터(쪽수·크기·단축키·버전)는 mono */
+html kbd,
+html code,
+html .font-mono,
+html .tabular-nums {
+  font-family: var(--sy-font-mono);
+}
+
+/* 인풋 라벨: 12px 600 text-secondary */
+html label.block {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--sy-text-secondary);
+}
+
+/* ───────────────────────── 상단바 ───────────────────────── */
+
+html nav[data-simple-nav],
+html body > nav {
+  background-color: rgba(10, 10, 13, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--sy-border);
+}
+
+html #nav-logo {
+  border-radius: var(--sy-radius-sm);
+}
+
+html #nav-brand,
+html #nav-brand a,
+html nav[data-simple-nav] span.text-xl,
+html nav[data-simple-nav] span.text-xl a {
+  font-family: var(--sy-font-display);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0;
+  color: var(--sy-text-primary);
+}
+
+/* ───────────────────────── 버튼 ───────────────────────── */
+
+/* 모든 버튼은 pill */
+html button,
+html a.btn,
+html .btn,
+html .btn-gradient {
+  border-radius: var(--sy-radius-pill);
+}
+
+/* 주 버튼(solid): text-primary 배경 + bg 색 글자, 700 */
+html .btn-gradient,
+html button.bg-indigo-600,
+html a.bg-indigo-600,
+html button.bg-blue-600,
+html a.bg-blue-600 {
+  background-image: none;
+  background-color: var(--sy-text-primary);
+  color: var(--sy-bg);
+  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background-color 0.3s var(--sy-ease),
+    transform 0.3s var(--sy-ease),
+    opacity 0.3s var(--sy-ease);
+}
+html .btn-gradient:hover:not(:disabled),
+html button.bg-indigo-600:hover:not(:disabled),
+html a.bg-indigo-600:hover,
+html button.bg-blue-600:hover:not(:disabled) {
+  background-color: #ffffff;
+  box-shadow: none;
+}
+html .btn-gradient:focus,
+html .btn-gradient:focus-visible {
+  box-shadow: none;
+}
+html .btn-gradient *,
+html .bg-indigo-600,
+html .bg-indigo-600 *,
+html .bg-indigo-700,
+html .hover\:bg-indigo-700:hover,
+html .hover\:bg-indigo-700:hover *,
+html .bg-blue-600,
+html .bg-blue-600 *,
+html .hover\:bg-indigo-600:hover,
+html .hover\:bg-indigo-600:hover *,
+html .hover\:bg-indigo-500:hover,
+html .hover\:bg-indigo-500:hover *,
+html .hover\:bg-blue-600:hover,
+html .hover\:bg-blue-600:hover * {
+  color: var(--sy-bg);
+}
+html .btn-gradient:disabled,
+html button.bg-indigo-600:disabled {
+  background-color: var(--sy-surface-2);
+  color: var(--sy-text-tertiary);
+  opacity: 1;
+}
+
+/* 선택 상태(체크된 옵션 카드): 흰 면 대신 surface-2 + accent 테두리 */
+html .has-\[\:checked\]\:bg-indigo-600:has(:checked) {
+  background-color: var(--sy-surface-2);
+  border-color: var(--sy-accent);
+  box-shadow: inset 0 0 0 1px var(--sy-accent);
+}
+
+/* 스위치 on: accent (흰 손잡이가 보이도록) */
+html .peer:checked ~ .peer-checked\:bg-indigo-600 {
+  background-color: var(--sy-accent);
+}
+
+/* 파일 선택 버튼(흰 배경)의 글자 */
+html .file\:bg-indigo-600::file-selector-button,
+html .hover\:file\:bg-indigo-700:hover::file-selector-button {
+  color: var(--sy-bg);
+  border-radius: var(--sy-radius-pill);
+}
+
+/* 보조 버튼(outline): 투명 배경 + border-strong */
+html button.bg-gray-700,
+html a.bg-gray-700,
+html button.bg-gray-600 {
+  background-color: transparent;
+  border: 1px solid var(--sy-border-strong);
+  color: var(--sy-text-primary);
+}
+html button.bg-gray-700:hover:not(:disabled),
+html a.bg-gray-700:hover,
+html button.bg-gray-600:hover:not(:disabled) {
+  background-color: var(--sy-surface-2);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* 파괴적 버튼: 기본은 outline, hover 때만 error */
+html button.bg-red-600,
+html button.bg-red-700 {
+  background-color: transparent;
+  border: 1px solid rgba(255, 101, 104, 0.4);
+  color: #ff6568;
+}
+html button.bg-red-600:hover,
+html button.bg-red-700:hover {
+  background-color: rgba(255, 101, 104, 0.1);
+}
+
+/* 높이: 주요 버튼 48px, 일반 버튼 최소 40px */
+html .btn-gradient,
+html #process-btn {
+  min-height: 48px;
+  padding-left: 24px;
+  padding-right: 24px;
+  font-size: 14px;
+}
+html button.btn,
+html #file-controls button {
+  min-height: 40px;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-size: 14px;
+}
+
+/* 뒤로가기: 보조 텍스트 버튼 */
+html #back-to-tools {
+  color: var(--sy-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+html #back-to-tools:hover {
+  color: var(--sy-text-primary);
+}
+
+/* ───────────────────────── 인풋 ───────────────────────── */
+
+html
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not(
+    [type='color']
+  ):not([type='file']),
+html select {
+  border-radius: var(--sy-radius-pill);
+  background-color: var(--sy-bg);
+  border-color: var(--sy-border);
+  color: var(--sy-text-primary);
+  transition: border-color 0.3s var(--sy-ease);
+}
+html textarea {
+  border-radius: var(--sy-radius-md);
+  background-color: var(--sy-bg);
+  border-color: var(--sy-border);
+  color: var(--sy-text-primary);
+}
+html input::placeholder,
+html textarea::placeholder {
+  color: var(--sy-text-tertiary);
+}
+html input:hover,
+html select:hover,
+html textarea:hover {
+  border-color: var(--sy-border-strong);
+}
+/* 포커스: 테두리를 accent 로 바꿔 키보드 사용자도 현재 칸을 알 수 있게 */
+html
+  input:focus:not([type='checkbox']):not([type='radio']):not(
+    [type='range']
+  ):not([type='color']):not([type='file']),
+html select:focus,
+html textarea:focus {
+  outline: none;
+  border-color: var(--sy-accent);
+  --tw-ring-color: rgba(93, 202, 165, 0.3);
+}
+
+html input[type='checkbox'],
+html input[type='radio'],
+html input[type='range'],
+html progress {
+  accent-color: var(--sy-accent);
+}
+html input[type='color'] {
+  border-radius: var(--sy-radius-pill);
+}
+
+/* ───────────────────────── 면 ───────────────────────── */
+
+/* 테두리: 8% / 20% */
+html .border-gray-700,
+html .border-gray-800,
+html .border-white\/10 {
+  border-color: var(--sy-border);
+}
+html .border-gray-600,
+html .border-gray-500,
+html .hover\:border-gray-600:hover,
+html .hover\:border-indigo-500:hover {
+  border-color: var(--sy-border-strong);
+}
+
+/* 큰 패널·도구 상자: 28px */
+html #tool-uploader,
+html [id$='-uploader'] > .bg-gray-800,
+html .rounded-xl.bg-gray-800,
+html .rounded-2xl {
+  border-radius: var(--sy-radius-lg);
+  border-color: var(--sy-border);
+}
+
+/* 업로드 영역 */
+html #drop-zone,
+html [id*='drop-zone'],
+html .border-dashed {
+  border-radius: var(--sy-radius-lg);
+  border-color: var(--sy-border-strong);
+  border-width: 1px;
+  background-color: var(--sy-bg);
+  transition: border-color 0.3s var(--sy-ease);
+}
+html #drop-zone:hover,
+html [id*='drop-zone']:hover {
+  border-color: rgba(255, 255, 255, 0.32);
+  background-color: var(--sy-bg);
+}
+
+/* 모달 배경 */
+html .fixed.inset-0.bg-black,
+html .fixed.inset-0.bg-gray-900 {
+  background-color: var(--sy-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html .fixed.inset-0 > .bg-gray-800 {
+  border-radius: var(--sy-radius-lg);
+  border: 1px solid var(--sy-border);
+}
+
+/* 도구 카드(공통) */
+html .tool-card {
+  background-color: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-lg);
+  box-shadow: none;
+  transition:
+    transform 0.3s var(--sy-ease),
+    border-color 0.3s var(--sy-ease);
+}
+html .tool-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sy-border-strong);
+}
+
+html .category-header {
+  color: var(--sy-text-primary);
+}
+html .category-header:hover,
+html .category-header:hover .category-chevron {
+  color: var(--sy-text-secondary);
+}
+
+/* 즐겨찾기 별: 선택 상태라 accent, 길게 누르면 뜨는 메뉴는 pill */
+html .tool-fav-btn {
+  color: var(--sy-text-tertiary);
+}
+html .tool-fav-btn:hover {
+  color: var(--sy-text-primary);
+}
+html .tool-fav-btn.is-favorite {
+  color: var(--sy-accent);
+}
+html .tool-fav-menu-btn {
+  border-radius: var(--sy-radius-pill);
+  border-color: var(--sy-border-strong);
+  background: var(--sy-surface-2);
+  color: var(--sy-text-primary);
+}
+html .tool-fav-menu-btn svg {
+  fill: var(--sy-accent);
+}
+html .tool-fav-hint {
+  border-radius: var(--sy-radius-lg);
+  border-color: var(--sy-border);
+  background: var(--sy-surface);
+}
+html .tool-fav-hint-label {
+  color: var(--sy-accent);
+}
+
+/* 로딩 스피너: accent */
+html .solid-spinner {
+  border-color: var(--sy-surface-2);
+  border-top-color: var(--sy-accent);
+}
+
+/* ───────────────────────── 홈 (landing.css) ───────────────────────── */
+
+html body.lp {
+  --lp-bg: var(--sy-bg);
+  --lp-bg-2: var(--sy-surface);
+  --lp-bg-3: var(--sy-surface-2);
+  --lp-well: var(--sy-bg);
+  --lp-line: var(--sy-border);
+  --lp-line-2: var(--sy-border-strong);
+  --lp-text: var(--sy-text-primary);
+  --lp-text-2: var(--sy-text-secondary);
+  --lp-dim: #6e6d76;
+  --lp-accent: var(--sy-accent);
+  --lp-accent-hover: var(--sy-accent-hover);
+  --lp-accent-2: var(--sy-accent);
+  --lp-accent-3: var(--sy-accent-tint);
+  --lp-white: var(--sy-text-primary);
+  --lp-display: var(--sy-font-body);
+  --lp-mono: var(--sy-font-mono);
+  background-color: var(--sy-bg);
+}
+
+/* 섹션 라벨(인기 도구, 편집 …): mono 11px, 0.18em, text-tertiary + 선 */
+html .lp .category-header {
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  gap: 12px;
+}
+html .lp .category-header > span {
+  font-family: var(--sy-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sy-text-tertiary);
+  white-space: nowrap;
+}
+html .lp .category-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sy-border);
+  order: 1;
+}
+html .lp .category-header .category-chevron {
+  order: 2;
+  color: var(--sy-text-tertiary);
+}
+html .lp .category-header:hover > span,
+html .lp .category-header:hover .category-chevron {
+  color: var(--sy-text-secondary);
+}
+html .lp .category-group {
+  margin-top: 40px;
+}
+
+/* 도구 목록: 붙은 타일 대신 떨어진 카드 */
+html .lp #tool-grid:not(.compact-mode) .category-tools,
+html .lp #tool-grid:not(.compact-mode) #search-results {
+  gap: 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  background-image: none;
+}
+html .lp #tool-grid:not(.compact-mode) .tool-card {
+  min-height: 168px;
+  padding: 24px;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  outline: 0;
+  border-radius: var(--sy-radius-lg);
+  transition:
+    transform 0.3s var(--sy-ease),
+    border-color 0.3s var(--sy-ease);
+}
+html .lp #tool-grid:not(.compact-mode) .tool-card:hover,
+html .lp #tool-grid:not(.compact-mode) .tool-tile:hover .tool-card {
+  background: var(--sy-surface);
+  border-color: var(--sy-border-strong);
+  transform: translateY(-2px);
+}
+html .lp #tool-grid:not(.compact-mode) .tool-card h3 {
+  margin-top: 20px;
+  font-family: var(--sy-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sy-text-primary);
+}
+html .lp #tool-grid:not(.compact-mode) .tool-card p {
+  font-size: 13px;
+  color: var(--sy-text-secondary);
+}
+
+/* 도구 아이콘: 40px 원(surface-2) 안에 무채색 아이콘 */
+html .lp #tool-grid,
+html .lp #tool-grid > [class] {
+  --tile-fg: var(--sy-text-secondary);
+}
+html .lp #tool-grid:not(.compact-mode) .tool-card > svg,
+html .lp #tool-grid:not(.compact-mode) .tool-card > i.ph {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: var(--sy-radius-pill);
+  background: var(--sy-surface-2);
+  font-size: 20px;
+  box-sizing: border-box;
+}
+html .lp #tool-grid .tool-card:hover > svg,
+html .lp #tool-grid .tool-card:hover > i.ph {
+  color: var(--sy-text-primary);
+}
+
+/* 빈 칸 빗금 무늬 제거 */
+html .lp #tool-grid .category-tools::after,
+html .lp #tool-grid .category-tools::before {
+  display: none;
+}
+
+/* 검색창 */
+html .lp #search-bar,
+html .lp input[type='search'],
+html .lp input#search-bar {
+  background-color: var(--sy-surface);
+  border-color: var(--sy-border);
+}
+
+/* 푸터 */
+html footer {
+  background-color: var(--sy-bg);
+  border-top: 1px solid var(--sy-border);
+}
+html footer [id*='version'],
+html footer .text-xs {
+  font-family: var(--sy-font-mono);
+  color: var(--sy-text-tertiary);
+}
+html #footer-brand {
+  font-family: var(--sy-font-display);
+  font-weight: 400;
+  font-size: 22px;
+}
+
+/* ───────────────────────── 모션 ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html *,
+  html *::before,
+  html *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  html .tool-card:hover,
+  html .lp #tool-grid:not(.compact-mode) .tool-card:hover {
+    transform: none;
+  }
+}
