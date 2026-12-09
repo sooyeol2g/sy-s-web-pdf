@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * SY scan card — 빌드가 끝난 dist/ 의 홈 화면 HTML 에 "📷 스캔하기" 카드를 넣는다.
+ * SY scan card — 빌드가 끝난 dist/ 의 홈 화면 HTML 에 "스캔하기" 카드를 넣는다.
  * (스캔 앱은 별도 사이트 scan.sooyeol2g.com, 레포 sy-s-web-scan)
  *
  * 원본 소스(index.html, main.ts)는 건드리지 않는다. sy-recolor.mjs 처럼
@@ -37,10 +37,10 @@ function card() {
     : `href="${SCAN_URL}" rel="noopener"`;
   const badge = soon
     ? '<span class="sy-scan-card__badge">준비 중</span>'
-    : '<span class="sy-scan-card__arrow" aria-hidden="true">→</span>';
+    : '<span class="sy-scan-card__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>';
   return (
     `<${tag} ${MARK} class="sy-scan-card${soon ? ' is-soon' : ''}" ${attrs}>` +
-    '<span class="sy-scan-card__icon" aria-hidden="true">📷</span>' +
+    '<span class="sy-scan-card__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>' +
     '<span class="sy-scan-card__body">' +
     '<b class="sy-scan-card__title">스캔하기</b>' +
     '<span class="sy-scan-card__desc">카메라·사진으로 문서를 찍어 PDF로 · scan.sooyeol2g.com</span>' +

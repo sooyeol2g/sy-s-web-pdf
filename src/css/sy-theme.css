@@ -702,10 +702,10 @@ html .sy-scan-card__icon {
   height: 44px;
   border-radius: var(--sy-radius-pill);
   background: var(--sy-surface-2);
-  font-size: 22px;
+  color: var(--sy-accent);
 }
 html .sy-scan-card.is-soon .sy-scan-card__icon {
-  filter: grayscale(1);
+  color: var(--sy-text-tertiary);
   opacity: 0.6;
 }
 html .sy-scan-card__body {
@@ -735,8 +735,8 @@ html .sy-scan-card__badge {
 }
 html .sy-scan-card__arrow {
   flex: none;
+  display: flex;
   color: var(--sy-accent);
-  font-size: 20px;
 }
 
 /* ───────────────────────── 모션 ───────────────────────── */
