@@ -668,6 +668,77 @@ html #footer-brand {
   font-size: 22px;
 }
 
+/* ─────────────── 스캔 앱 갈림길 카드 (scripts/sy-scan-card.mjs 가 넣음) ─────────────── */
+
+html .sy-scan-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 32rem;
+  margin: 0 auto 32px;
+  padding: 18px 22px;
+  background: var(--sy-surface);
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-lg);
+  color: var(--sy-text-primary);
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--sy-ease),
+    border-color 0.3s var(--sy-ease);
+}
+html a.sy-scan-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sy-accent);
+  color: var(--sy-text-primary);
+}
+html .sy-scan-card.is-soon {
+  cursor: default;
+}
+html .sy-scan-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sy-radius-pill);
+  background: var(--sy-surface-2);
+  font-size: 22px;
+}
+html .sy-scan-card.is-soon .sy-scan-card__icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+html .sy-scan-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+html .sy-scan-card__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+html .sy-scan-card__desc {
+  font-size: 13px;
+  color: var(--sy-text-secondary);
+}
+html .sy-scan-card__badge {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--sy-border-strong);
+  border-radius: var(--sy-radius-pill);
+  font-family: var(--sy-font-mono);
+  font-size: 11px;
+  color: var(--sy-text-secondary);
+}
+html .sy-scan-card__arrow {
+  flex: none;
+  color: var(--sy-accent);
+  font-size: 20px;
+}
+
 /* ───────────────────────── 모션 ───────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -678,6 +749,7 @@ html #footer-brand {
     animation-duration: 0.01ms !important;
   }
   html .tool-card:hover,
+  html a.sy-scan-card:hover,
   html .lp #tool-grid:not(.compact-mode) .tool-card:hover {
     transform: none;
   }
