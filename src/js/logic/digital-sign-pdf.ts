@@ -135,6 +135,10 @@ function resolveCorsProxyUrl(): string {
   }
 
   const hostname = window.location?.hostname?.toLowerCase() ?? '';
+  // SY PDF (Vercel): 같은 사이트의 중계 함수 api/tsa-proxy.js 를 쓴다
+  if (hostname === 'pdf.sooyeol2g.com' || hostname.endsWith('.vercel.app')) {
+    return '/api/tsa-proxy';
+  }
   return OFFICIAL_HOSTNAMES.has(hostname) ? DEFAULT_CORS_PROXY_URL : '';
 }
 
@@ -271,9 +275,16 @@ function createCorsAwareFetch(): {
         url.includes('/ts01') ||
         url.includes('RFC3161');
 
+      // 같은 사이트 중계(/api/tsa-proxy)는 타임스탬프 POST 만 받는다.
+      // 인증서 내려받기 등은 예전처럼 직접 요청한다.
+      const sameSiteTsaProxy = CORS_PROXY_URL === '/api/tsa-proxy';
+      const isPost = (init?.method || 'GET').toUpperCase() === 'POST';
+
       const shouldProxy =
         !isAlreadyProxied &&
-        (isExternalCertificateUrl || isTsaRequest) &&
+        (sameSiteTsaProxy
+          ? isTsaRequest && isPost
+          : isExternalCertificateUrl || isTsaRequest) &&
         !url.startsWith(window.location.origin);
 
       if (shouldProxy && CORS_PROXY_URL) {
