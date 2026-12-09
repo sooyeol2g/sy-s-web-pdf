@@ -275,9 +275,16 @@ function createCorsAwareFetch(): {
         url.includes('/ts01') ||
         url.includes('RFC3161');
 
+      // 같은 사이트 중계(/api/tsa-proxy)는 타임스탬프 POST 만 받는다.
+      // 인증서 내려받기 등은 예전처럼 직접 요청한다.
+      const sameSiteTsaProxy = CORS_PROXY_URL === '/api/tsa-proxy';
+      const isPost = (init?.method || 'GET').toUpperCase() === 'POST';
+
       const shouldProxy =
         !isAlreadyProxied &&
-        (isExternalCertificateUrl || isTsaRequest) &&
+        (sameSiteTsaProxy
+          ? isTsaRequest && isPost
+          : isExternalCertificateUrl || isTsaRequest) &&
         !url.startsWith(window.location.origin);
 
       if (shouldProxy && CORS_PROXY_URL) {

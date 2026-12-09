@@ -652,6 +652,172 @@ html .lp input#search-bar {
   border-color: var(--sy-border);
 }
 
+/* 설정 창(검색창 옆 톱니바퀴) — landing.css 가 id 로 따로 꾸미므로 같은 id 로 덮는다 */
+html:root body #shortcuts-modal > div {
+  border-radius: var(--sy-radius-lg);
+  border: 1px solid var(--sy-border);
+  background: var(--sy-surface);
+  box-shadow: none;
+}
+html:root body #shortcuts-modal > div > div:first-child,
+html:root body #shortcuts-modal > div > div:last-child {
+  border-color: var(--sy-border);
+}
+html:root body #shortcuts-modal h3 {
+  font-family: var(--sy-font-body);
+  font-weight: 700;
+  color: var(--sy-text-primary);
+}
+html:root body #shortcuts-modal h3 svg {
+  color: var(--sy-text-secondary);
+}
+html:root body #close-shortcuts-modal {
+  border-radius: var(--sy-radius-pill);
+}
+html:root body #close-shortcuts-modal:hover {
+  background: var(--sy-surface-2);
+}
+
+/* 탭 = SegmentedControl: pill 묶음, 활성 탭은 accent 위 어두운 글자 */
+html:root body #shortcuts-modal div:has(> #shortcuts-tab-btn) {
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-pill);
+  background: var(--sy-bg);
+}
+html:root body #shortcuts-tab-btn,
+html:root body #preferences-tab-btn {
+  border-radius: var(--sy-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sy-text-secondary);
+}
+html:root body #shortcuts-tab-btn:hover,
+html:root body #preferences-tab-btn:hover {
+  color: var(--sy-text-primary);
+}
+html:root body #shortcuts-tab-btn.bg-indigo-600,
+html:root body #preferences-tab-btn.bg-indigo-600 {
+  background: var(--sy-accent);
+  color: var(--sy-bg);
+}
+html:root body #shortcuts-tab-btn.bg-indigo-600 *,
+html:root body #preferences-tab-btn.bg-indigo-600 * {
+  color: var(--sy-bg);
+}
+
+/* 검색칸 */
+html:root body #shortcut-search {
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-pill);
+  background: var(--sy-bg);
+  color: var(--sy-text-primary);
+}
+html:root body #shortcut-search:focus {
+  border-color: var(--sy-accent);
+}
+
+/* 안내 상자: 남보라 틴트 대신 무채색 면 */
+html:root body #shortcuts-tab-content > div:nth-child(2) {
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-md);
+  background: var(--sy-bg);
+}
+html:root body #shortcuts-tab-content > div:nth-child(2) p,
+html:root body #shortcuts-tab-content > div:nth-child(2) svg,
+html:root body #shortcuts-tab-content > div:nth-child(2) i {
+  color: var(--sy-text-secondary);
+}
+html:root body #shortcuts-tab-content > div:nth-child(2) .text-yellow-300 {
+  color: oklch(82.8% 0.189 84.429);
+}
+
+/* 단축키 목록 = ListRow */
+html:root body #shortcuts-list .category-section h3 {
+  font-family: var(--sy-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sy-text-tertiary);
+}
+html:root body #shortcuts-list .shortcut-item {
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-lg);
+  background: var(--sy-bg);
+}
+html:root body #shortcuts-list .shortcut-item:hover {
+  background: var(--sy-surface-2);
+  border-color: var(--sy-border-strong);
+}
+html:root body #shortcuts-list .shortcut-item i.ph,
+html:root body #shortcuts-list .shortcut-item svg {
+  color: var(--sy-text-secondary);
+}
+html:root body #shortcuts-list .shortcut-input {
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-pill);
+  background: var(--sy-surface);
+  color: var(--sy-text-primary);
+  font-family: var(--sy-font-mono);
+}
+html:root body #shortcuts-list .shortcut-input:focus {
+  border-color: var(--sy-accent);
+}
+
+/* 환경설정 탭 */
+html:root body #preferences-tab-content h4 {
+  font-family: var(--sy-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sy-text-tertiary);
+}
+html:root body #preferences-tab-content .bg-gray-900,
+html:root body #preferences-tab-content a.bg-gray-900 {
+  border: 1px solid var(--sy-border);
+  border-radius: var(--sy-radius-lg);
+  background: var(--sy-bg);
+}
+html:root body #preferences-tab-content a.bg-gray-900:hover {
+  background: var(--sy-surface-2);
+  border-color: var(--sy-border-strong);
+}
+html:root body #shortcuts-modal input.peer:not(:checked) + div {
+  background: var(--sy-surface-2);
+}
+html:root body #shortcuts-modal input.peer:checked + div {
+  background: var(--sy-accent);
+}
+
+/* 아래 버튼: 보조(outline) pill, 초기화는 파괴적 outline */
+html:root body #import-shortcuts-btn,
+html:root body #export-shortcuts-btn {
+  border: 1px solid var(--sy-border-strong);
+  border-radius: var(--sy-radius-pill);
+  background: transparent;
+  color: var(--sy-text-primary);
+}
+html:root body #import-shortcuts-btn:hover,
+html:root body #export-shortcuts-btn:hover {
+  background: var(--sy-surface-2);
+}
+html:root body #import-shortcuts-btn svg,
+html:root body #export-shortcuts-btn svg {
+  color: var(--sy-text-secondary);
+}
+html:root body #reset-shortcuts-btn {
+  border: 1px solid rgba(255, 101, 104, 0.4);
+  border-radius: var(--sy-radius-pill);
+  background: transparent;
+  color: #ff6568;
+}
+html:root body #reset-shortcuts-btn:hover {
+  background: rgba(255, 101, 104, 0.1);
+}
+
 /* 푸터 */
 html footer {
   background-color: var(--sy-bg);
