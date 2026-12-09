@@ -135,6 +135,10 @@ function resolveCorsProxyUrl(): string {
   }
 
   const hostname = window.location?.hostname?.toLowerCase() ?? '';
+  // SY PDF (Vercel): 같은 사이트의 중계 함수 api/tsa-proxy.js 를 쓴다
+  if (hostname === 'pdf.sooyeol2g.com' || hostname.endsWith('.vercel.app')) {
+    return '/api/tsa-proxy';
+  }
   return OFFICIAL_HOSTNAMES.has(hostname) ? DEFAULT_CORS_PROXY_URL : '';
 }
 
