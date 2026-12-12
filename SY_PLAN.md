@@ -37,6 +37,7 @@
   - `public/site.webmanifest`: 앱 이름 "SY PDF", 색 `#0a0a0d` (홈 화면에 추가했을 때)
   - `scripts/sy-scan-card.mjs`: 빌드 결과물 홈 화면(`#tool-grid` 바로 앞)에 "📷 스캔하기" 카드를 넣는다 → `scan.sooyeol2g.com` (별도 레포 `sy-s-web-scan`). 환경변수 `SY_SCAN_CARD` = `soon`(스크립트 기본값, "준비 중" 표시·링크 없음) / `on`(링크) / `off`(숨김). 지금은 `vercel.json` buildCommand 안에 `SY_SCAN_CARD=on` 으로 적어 둠 (Vercel 대시보드 환경변수 아님). 카드 스타일은 `sy-theme.css` 맨 아래쪽
   - 로컬에서 실제 모습을 보려면 `npm run build && node scripts/sy-recolor.mjs && node scripts/sy-html.mjs && SY_SCAN_CARD=on node scripts/sy-scan-card.mjs` 후 `npm run preview`
+- `vercel.json` redirects 맨 위: 원본의 개인정보처리방침·이용약관 페이지(`/privacy`, `/terms`, 언어별 `/:locale/privacy` 등과 `.html` 주소)를 SY 약관(`https://sooyeol2g.com/privacy`, `/terms`)으로 보낸다(307). 원본 `privacy.html`, `terms.html` 파일은 그대로 둔다
 - SY 전용 문서는 루트의 `SY_PLAN.md`(이 파일)에만 둔다. 원본에 있는 README, CLAUDE.md, AGENTS.md 등은 덮어쓰지 않는다.
 - 비밀값은 필요하지 않다. 혹시 필요해지면 `read -s` 방식으로 입력받고, 채팅에 붙여 넣지 말라고 안내한다.
 

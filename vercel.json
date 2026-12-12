@@ -8,6 +8,46 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/privacy",
+      "destination": "https://sooyeol2g.com/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "https://sooyeol2g.com/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(ar|be|ca|da|de|es|fa|fr|id|it|ja|ko|nl|pl|pt|ru|sk|sv|tr|uk|vi|zh|zh-TW)/privacy",
+      "destination": "https://sooyeol2g.com/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(ar|be|ca|da|de|es|fa|fr|id|it|ja|ko|nl|pl|pt|ru|sk|sv|tr|uk|vi|zh|zh-TW)/privacy.html",
+      "destination": "https://sooyeol2g.com/privacy",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "https://sooyeol2g.com/terms",
+      "permanent": false
+    },
+    {
+      "source": "/terms.html",
+      "destination": "https://sooyeol2g.com/terms",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(ar|be|ca|da|de|es|fa|fr|id|it|ja|ko|nl|pl|pt|ru|sk|sv|tr|uk|vi|zh|zh-TW)/terms",
+      "destination": "https://sooyeol2g.com/terms",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(ar|be|ca|da|de|es|fa|fr|id|it|ja|ko|nl|pl|pt|ru|sk|sv|tr|uk|vi|zh|zh-TW)/terms.html",
+      "destination": "https://sooyeol2g.com/terms",
+      "permanent": false
+    },
+    {
       "source": "/ua/change-text-color",
       "destination": "/uk/text-color",
       "permanent": true
