@@ -12,6 +12,7 @@
  *    - twitter:site(@BentoPDF) 줄 삭제
  *    - apple-mobile-web-app-title → "SY PDF" (아이패드 홈 화면 이름)
  *    - theme-color 가 없으면 #0a0a0d 로 추가
+ *    - 파비콘·애플 아이콘 주소에 ?v=3 (1년 캐시라 그림이 바뀌면 숫자를 올린다)
  *    본문(<body>)과 푸터의 "BentoPDF(AGPL-3.0) 기반" 표기는 건드리지 않는다.
  */
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
@@ -20,6 +21,7 @@ import { join } from 'node:path';
 const DIST = process.argv[2] || 'dist';
 const BRAND = 'SY PDF';
 const OG_IMAGE = '/images/sy-og.png';
+const ICON_VERSION = '3';
 const LOCALE_TAG = '<script src="/sy/locale-back.js" defer></script>';
 
 function* walk(dir) {
@@ -57,6 +59,12 @@ function fixHead(head) {
     )?.[1] || '';
   const siteOrigin =
     originOf(process.env.SITE_URL || '') || originOf(canonical);
+
+  // 아이콘 주소에 버전
+  head = head.replace(
+    /(href\s*=\s*"[^"?]*\/(?:favicon\.svg|favicon\.ico|favicon-\d+x\d+\.png|apple-touch-icon\.png))"/gi,
+    `$1?v=${ICON_VERSION}"`
+  );
 
   // <title>
   head = head.replace(
